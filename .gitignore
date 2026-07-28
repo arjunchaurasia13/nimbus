@@ -1,0 +1,24 @@
+# Binaries and build output (anchored to repo root so cmd/* source dirs are kept)
+/bin/
+*.exe
+*.out
+/nimbus-api
+/nimbus-worker
+/scratch
+
+# Go workspace file
+go.work
+go.work.sum
+
+# Test / coverage artifacts
+*.test
+coverage.out
+
+# Env / secrets
+.env
+.env.*
+
+# Editor / OS
+.DS_Store
+.idea/
+*.swp

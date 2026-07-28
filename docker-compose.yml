@@ -1,0 +1,27 @@
+# Local development infrastructure for Nimbus.
+# Start everything with:  docker compose up -d
+# Stop it with:           docker compose down   (add -v to also wipe data)
+services:
+  postgres:
+    image: postgres:17
+    container_name: nimbus-postgres
+    environment:
+      POSTGRES_USER: nimbus
+      POSTGRES_PASSWORD: nimbus
+      POSTGRES_DB: nimbus
+    ports:
+      # host:container. Host port is 5433 (not 5432) to avoid clashing with a
+      # Homebrew/Postgres.app Postgres that may already own 5432 on your Mac.
+      - "5433:5432"
+    volumes:
+      - nimbus-pgdata:/var/lib/postgresql/data # persists data across restarts
+    healthcheck:
+      # Compose can tell when Postgres is actually ready to accept connections,
+      # not just when the container has started.
+      test: ["CMD-SHELL", "pg_isready -U nimbus -d nimbus"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  nimbus-pgdata:
